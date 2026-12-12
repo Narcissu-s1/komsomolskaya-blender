@@ -2,6 +2,8 @@
 
 **Komsomolskaya · Комсомольская**　|　Blender 5.3.1　·　Cycles　·　原生 4K　·　60 秒一镜到底
 
+[下载离线图册 · HTML，96 MB](https://github.com/Narcissu-s1/komsomolskaya-blender/releases/download/v1.0.0/Komsomolskaya-Offline.html)　·　[下载 Blender 工程](https://github.com/Narcissu-s1/komsomolskaya-blender/releases/download/v1.0.0/Komsomolskaya-Blender-5.3.1.zip)　·　[全部下载](https://github.com/Narcissu-s1/komsomolskaya-blender/releases/tag/v1.0.0)
+
 ![从北侧望向共青团站中厅，吊灯沿黄色拱顶依次延伸](docs/images/axis.jpg)
 
 从北楼梯走进大厅，沿着吊灯向前，右转穿过大理石柱廊。到了站台，再折回大厅，抬头看第六幅镶嵌画。这条约 64 米的路线由一台 23.5 mm 摄影机连续走完。你也可以把摄影机转过来，从任何一根柱子背后观察车站。
@@ -11,6 +13,8 @@
 [快速开始](#快速开始) · [复原依据](docs/RECONSTRUCTION.md) · [出片与防闪](docs/RENDERING.md) · [素材署名](CREDITS.md) · [参与修改](CONTRIBUTING.md)
 
 ## 快速开始
+
+**在浏览器里逛一圈**　下载[《参观与复原记录》](https://github.com/Narcissu-s1/komsomolskaya-blender/releases/download/v1.0.0/Komsomolskaya-Offline.html)，用浏览器直接打开 HTML 文件，无需安装 Blender。点击缩略图切换 12 处全景，拖动画面环顾四周，或在「实景对照」里滑动分界线比较照片与模型。60 秒原生 4K 影片已在本机渲染完成。图册用 15 张试镜展示运镜路线，附有车站环境声，未嵌入完整视频。
 
 **直接打开工程**　如果从 GitHub Releases 下载了 `Komsomolskaya-Blender-5.3.1.zip`，解压后用 Blender 5.3.1 打开 `Komsomolskaya.blend`。在场景 01 按小键盘 0 切换相机视角，拖动时间轴预览。按 F12 渲染当前帧。第一次使用建议先将输出比例改为 25%。
 
