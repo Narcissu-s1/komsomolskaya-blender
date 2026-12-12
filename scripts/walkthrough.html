@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>十二处环视 · 共青团站　/　Комсомольская</title>
+<style>
+:root{--ink:#f7eedb;--soft:#bdb3a4;--mark:#e3bd79;--deep:#181715;--mute:#262421;--edge:#403c35}
+*{box-sizing:border-box}
+body{font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--deep);margin:0}
+button,a{color:inherit;font:inherit;cursor:pointer}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--mark);outline-offset:-3px}
+main{width:min(96%,2080px);margin:0 auto;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+header,footer,section,.buttons,.title,.item,.row,.tool,.topLink,.arrow{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{height:75px;gap:14px}
+.title{gap:15px}
+.title b{font:600 26px/1.3 "Songti SC","SimSun",serif;letter-spacing:.077em}
+.line{display:grid;place-items:center;border-radius:50%;background:#8a5c40;font-size:22px;font-weight:bold;width:37px;height:37px;color:white}
+.title i{font:normal 20px/1.35 Georgia,serif;color:var(--mark)}
+.topLink{gap:26px;color:#d7c7b2;font-size:14px}
+.topLink a:hover,.tool:hover{color:white}
+main>section{gap:20px;align-items:stretch;flex:1}
+.frame{position:relative;background:#100f0d;flex:1;min-width:0;overflow:hidden;min-height:535px}
+.frame:fullscreen{width:100%;height:100%;min-height:0}
+canvas,#veil{position:absolute;inset:0;width:100%;height:100%}
+canvas{cursor:grab;touch-action:none;user-select:none}
+canvas.hold{cursor:grabbing}
+#veil{display:flex;align-items:center;justify-content:center;color:var(--soft);background:#171613c9;letter-spacing:.06em;pointer-events:none}
+#veil[hidden]{display:none}
+.row{position:absolute;bottom:20px;left:20px;right:20px;pointer-events:none;gap:10px}
+.buttons,.bearing{background:#151412db;backdrop-filter:blur(15px);color:var(--ink);border:1px solid #d5bc8b38;border-radius:6px}
+.buttons{pointer-events:auto;overflow:hidden}
+.buttons button{padding:0 14px;min-width:42px;font-size:14px;height:40px;white-space:nowrap;display:grid;place-items:center}
+.buttons button:hover{background:#ffffff1f}
+.buttons button.big{font-size:22px;padding:0 6px}
+#zoom{font:15px/1.25 "Segoe UI",sans-serif;color:var(--mark);font-variant-numeric:tabular-nums;min-width:40px;text-align:center}
+.buttons button.mid{border-left:1px solid #ffffff23}
+#full svg{display:block;width:19px;height:19px}
+.bearing{font-size:13px;padding:9px 13px;letter-spacing:.035em;font-variant-numeric:tabular-nums}
+.bearing b{color:var(--mark);font-weight:500}
+nav{width:222px;display:grid;grid-template-rows:repeat(12,minmax(44px,1fr));flex-shrink:0;gap:4px}
+.item{width:100%;padding:3px 7px;gap:11px;border-left:3px solid transparent;border-bottom:1px solid var(--edge);color:#d4cbbe;text-align:left}
+.item img{width:68px;height:39px;object-fit:cover;display:block;opacity:.76}
+.item:hover{background:#272522}
+.item:hover img,.item.active img{opacity:1}
+.item.active{background:#312c24;color:#ffedca;border-left-color:var(--mark)}
+.item span{display:block;white-space:nowrap}
+.item small{display:block;font-size:11px;color:var(--soft);letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.item.active small{color:var(--mark)}
+footer{gap:14px;padding:19px 0 21px}
+footer .title{align-items:baseline;gap:16px;flex-wrap:wrap}
+#loc{font-weight:400;font-size:25px;letter-spacing:.04em}
+#no{color:var(--mark);font:normal 22px/1.45 Georgia,serif}
+footer p{margin:3px 0 0 0;color:var(--soft);font-size:14px}
+#note{font-size:15px;color:#e6dac7}
+.right{text-align:right;flex-shrink:0}
+.tool{color:var(--mark);gap:7px;justify-content:flex-end;font-size:14px}
+.hint{font-size:13px}
+@media(min-width:1700px){nav{width:255px}.item img{width:91px;height:52px}.item{gap:14px;padding-left:11px}.title b{font-size:29px}}
+@media(max-width:1060px){
+nav{width:194px}.item{gap:8px}.item img{width:56px;height:40px}.item span{font-size:14px}
+main>section{gap:10px}.topLink{gap:13px}.title i{font-size:17px}
+.bearing{display:none}.row{left:auto;right:14px;bottom:14px}#note{display:block;font-size:14px}
+}
+@media(max-width:880px){
+main{width:100%}header,footer{padding-left:16px;padding-right:16px}header{height:62px}
+main>section{display:flex;flex-direction:column;gap:10px}
+.frame{flex:1;min-height:clamp(345px,calc(100dvh - 296px),1000px)}
+nav{display:flex;overflow-x:auto;gap:6px;padding:0 12px 5px;width:100%;scroll-snap-type:x proximity}
+.item{flex:0 0 150px;scroll-snap-align:center;border-left:0;border-bottom:2px solid transparent;gap:7px;padding:5px 6px}
+.item.active{border-color:var(--mark)}.item img{width:54px;height:38px}.item small{font-size:10px}.item span{font-size:12px}
+footer{display:block;padding-top:8px;padding-bottom:8px}.right{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;text-align:left;margin-top:9px}
+footer .title{gap:4px 12px}#loc,#no{font-size:21px}.title b{font-size:22px}.title i,.extra{display:none}.hint{font-size:12px}
+}
+@media(max-width:540px){
+.frame{min-height:52dvh}.title{gap:9px}.line{width:29px;height:29px;font-size:18px}.title b{font-size:19px}
+.topLink{font-size:13px}.row{left:0;right:0;bottom:12px;justify-content:center}.buttons button{padding:0 11px;min-width:35px;height:37px}
+#note{font-size:13px;line-height:1.55}footer .title{gap:4px 10px}footer p{font-size:12px}.hint{display:none}.tool{font-size:12px}
+}
+@media(max-height:540px) and (orientation:landscape){main{width:100%}header,footer{padding:10px 16px}header{height:52px}main>section{display:block}.frame{height:calc(100dvh - 52px);min-height:0}nav{width:100%;display:flex;overflow-x:auto;margin-top:10px}.item{flex:0 0 178px}}
+</style></head>
+<body><main>
+<header>
+  <div class="title"><span class="line">5</span><b>共青团站　十二处环视</b><i lang="ru">Комсомольская</i></div>
+  <div class="topLink"><span class="extra">Blender　 /　360° × 180°</span><a href="__CREDITS__" download="CREDITS.md">素材署名 ↓</a></div>
+</header>
+<section aria-label="观察车站">
+  <div class="frame" id="stage">
+    <canvas id="sphere" tabindex="0" aria-label="球面全景。拖动或按方向键转动，滚轮或加减键改变视角，按零复位"></canvas>
+    <div id="veil" role="status">正在展开球面影像</div>
+    <div class="row">
+      <div class="bearing">朝向 <b id="yaw">0°</b>　仰俯 <b id="pitch">0°</b></div>
+      <div class="buttons">
+        <button class="big" id="less" title="缩小" aria-label="缩小">−</button>
+        <span id="zoom" title="水平视场角">76°</span>
+        <button class="big" id="more" title="放大" aria-label="放大">+</button>
+        <button class="mid" id="up" title="垂直向上看">仰看拱顶</button>
+        <button class="mid" id="reset" title="回到起始朝向">复位</button>
+        <button class="mid" id="full" aria-label="切换全屏" title="切换全屏"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M9 3H3V9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <nav id="locations" aria-label="十二个拍摄位置"></nav>
+</section>
+<footer>
+  <div><div class="title"><span id="no"></span><b id="loc"></b><span id="note"></span></div>
+  <p class="hint">拖动环视　·　滚轮或双指缩放　·　按 [ 和 ] 切换机位　·　0° 朝向南端胸像</p></div>
+  <div class="right"><a id="save" download class="tool">下载此处球面图　__SIZE__ ↓</a>
+  <p id="coords"></p></div>
+</footer>
+</main>
+<script>
+'use strict';
+const views=__PANORAMAS__;
+const $=s=>document.getElementById(s);
+const canvas=$('sphere'),stage=$('stage'),nav=$('locations');
+const PI=Math.PI,rad=PI/180,cut=(n,min,max)=>Math.min(max,Math.max(min,n));
+let state={yaw:0,pitch:0,fov:76},entry,bitmap,request=0,loaded=false,current=0;
+const pointers=new Map();
+const wrap=a=>(a%360+360)%360;
+const two=n=>String(n).padStart(2,'0');
+function initWebGL(){
+  const gl=canvas.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true});
+  if(!gl)return null;
+  const program=gl.createProgram();
+  function shader(type,src){
+    const source=gl.createShader(type);
+    gl.shaderSource(source,src);gl.compileShader(source);
+    if(!gl.getShaderParameter(source,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(source));
+    gl.attachShader(program,source);
+  }
+  shader(gl.VERTEX_SHADER,'#version 300 es\nin vec2 a;out vec2 st;void main(){st=a;gl_Position=vec4(a,0.,1.);}');
+  shader(gl.FRAGMENT_SHADER,[
+    '#version 300 es','precision highp float;','uniform sampler2D photo;',
+    'uniform vec4 v;in vec2 st;out vec4 pixel;',
+    'void main(){',
+    '  float x=st.x*v.z, y=st.y*v.w;',
+    '  float z=sin(v.y)+y*cos(v.y),f=cos(v.y)-y*sin(v.y);',
+    '  vec2 uv=vec2(.5+(atan(x,f)+v.x)/6.28318531, .5-atan(z,length(vec2(x,f)))/3.14159265);',
+    '  vec2 dx=dFdx(uv),dy=dFdy(uv);dx.x-=round(dx.x);dy.x-=round(dy.x);',
+    '  float polar=length(vec2(x,f))/length(vec3(x,f,z));',
+    '  dx.x*=polar;dy.x*=polar;',
+    '  pixel=textureGrad(photo,uv,dx,dy);','}'
+  ].join('\n'));
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const vertex=gl.getAttribLocation(program,'a'),coords=gl.getUniformLocation(program,'v');
+  gl.enableVertexAttribArray(vertex);gl.vertexAttribPointer(vertex,2,gl.FLOAT,false,0,0);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  const limit=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  return {
+    scale:Math.min(devicePixelRatio||1,2),
+    load(image){
+      const photo=image.width<=limit?image:reduced(image,limit);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,photo);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    },
+    draw(yaw,pitch,x,y){
+      gl.viewport(0,0,canvas.width,canvas.height);
+      gl.uniform4f(coords,yaw,pitch,x,y);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    }
+  };
+}
+function reduced(image,width){
+  const tmp=document.createElement('canvas');
+  tmp.width=width;tmp.height=width/2;
+  tmp.getContext('2d').drawImage(image,0,0,width,width/2);
+  return tmp;
+}
+function init2D(){
+  const ctx=canvas.getContext('2d',{alpha:false});
+  let src,sw,sh;
+  return {scale:1,cpu:true,
+    load(image){
+      sw=Math.min(4096,image.width);sh=sw/2;
+      src=reduced(image,sw).getContext('2d').getImageData(0,0,sw,sh).data;
+    },
+    draw(yaw,pitch,tx,ty){
+      const w=canvas.width,h=canvas.height,buf=ctx.createImageData(w,h),d=buf.data;
+      const sp=Math.sin(pitch),cp=Math.cos(pitch);
+      let p=0;
+      for(let j=0;j<h;j++){
+        const y=(1-(2*j+1)/h)*ty,z=sp+y*cp,f=cp-y*sp;
+        for(let i=0;i<w;i++){
+          const x=((2*i+1)/w-1)*tx;
+          const u=Math.floor(sw*(1.5+(Math.atan2(x,f)+yaw)/(2*PI)))%sw;
+          const v=cut(Math.floor(sh*(.5-Math.atan2(z,Math.sqrt(x*x+f*f))/PI)),0,sh-1);
+          const o=(v*sw+u)*4;
+          d[p++]=src[o];d[p++]=src[o+1];d[p++]=src[o+2];d[p++]=255;
+        }
+      }
+      ctx.putImageData(buf,0,0);
+    }
+  };
+}
+let engine=initWebGL()||init2D();
+function paint(){
+  request=0;
+  if(!loaded)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  const quality=engine.cpu?Math.min(1,Math.sqrt((pointers.size?235000:1150000)/(w*h))):engine.scale;
+  if(canvas.width!==Math.round(quality*w))canvas.width=Math.round(quality*w);
+  if(canvas.height!==Math.round(quality*h))canvas.height=Math.round(quality*h);
+  const tx=Math.tan(state.fov*rad*.5);
+  engine.draw(wrap(state.yaw)*rad,state.pitch*rad,tx,tx*h/w);
+  $('yaw').textContent=Math.round(wrap(state.yaw))%360+'°';
+  $('pitch').textContent=(state.pitch>=.5?'+':'')+Math.round(state.pitch)+'°';
+  $('zoom').textContent=Math.round(state.fov)+'°';
+}
+function update(){
+  state.pitch=cut(state.pitch,-90,90);
+  state.fov=cut(state.fov,24,Math.min(101,2*Math.atan(Math.max(.55,canvas.clientWidth/canvas.clientHeight)*1.28)/rad));
+  if(!request)request=requestAnimationFrame(paint);
+}
+function reset(){
+  const vertical=canvas.clientWidth<canvas.clientHeight;
+  const fov=vertical?59:entry.id==='mosaics'?100:76;
+  state={yaw:entry.yaw,pitch:entry.pitch,fov};update();
+}
+function select(i,changeHash=true){
+  const selected=views[i];
+  if(!selected)return;
+  current=i;entry=selected;loaded=false;
+  if(changeHash)history.replaceState(null,'','#'+selected.id);
+  $('veil').hidden=false;
+  $('veil').textContent='正在展开球面影像';
+  $('loc').textContent=selected.name;$('no').textContent=two(selected.number);
+  $('coords').textContent=selected.zone+'　·　标高 '+selected.position[2].toFixed(2)+' m';
+  $('note').textContent=selected.caption;
+  $('save').download='Komsomolskaya_'+two(selected.number)+'_'+selected.id+'.jpg';
+  $('save').href=selected.url;
+  for(const [idx,item] of [...nav.children].entries()){
+    item.classList.toggle('active',i===idx);item.setAttribute('aria-pressed',String(i===idx));
+  }
+  if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=nav.children[i].offsetLeft-nav.clientWidth/2+nav.children[i].offsetWidth/2;
+  const img=new Image();
+  img.onload=()=>{
+    if(selected!==entry)return;
+    bitmap=img;engine.load(img);loaded=true;reset();$('veil').hidden=true;
+  };
+  img.onerror=()=>{$('veil').textContent='全景图未能解码，请重新打开本页。'};
+  img.src=selected.url;
+}
+function distance(){
+  const [a,b]=[...pointers.values()];
+  return b?Math.hypot(a.x-b.x,a.y-b.y):0;
+}
+canvas.addEventListener('pointerdown',e=>{
+  canvas.setPointerCapture(e.pointerId);canvas.classList.add('hold');
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+});
+canvas.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId))return;
+  const q=pointers.get(e.pointerId),old=distance();
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===1){
+    const speed=state.fov/canvas.clientWidth;
+    state.yaw-=(e.clientX-q.x)*speed;state.pitch+=(e.clientY-q.y)*speed;
+  }else if(distance()>0&&old>0){
+    state.fov*=old/distance();
+  }
+  update();
+});
+function release(e){
+  pointers.delete(e.pointerId);
+  if(!pointers.size)canvas.classList.remove('hold');
+  update();
+}
+for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,release);
+canvas.addEventListener('wheel',e=>{e.preventDefault();state.fov+=cut(e.deltaY*.045,-8,8);update();},{passive:false});
+canvas.addEventListener('dblclick',reset);
+$('less').onclick=()=>{state.fov+=8;update();};
+$('more').onclick=()=>{state.fov-=8;update();};
+$('up').onclick=()=>{state.pitch=90;state.yaw=0;update();};
+$('reset').onclick=reset;
+if(!document.fullscreenEnabled)$('full').hidden=true;
+$('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen();};
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='ArrowLeft')state.yaw-=5;
+  else if(e.key==='ArrowRight')state.yaw+=5;
+  else if(e.key==='ArrowUp')state.pitch+=4;
+  else if(e.key==='ArrowDown')state.pitch-=4;
+  else if(e.key==='+'||e.key==='=')state.fov-=5;
+  else if(e.key==='-')state.fov+=5;
+  else if(e.key==='0'||e.key==='Home')reset();
+  else if(e.key==='['||e.key==='PageUp')select((current+views.length-1)%views.length);
+  else if(e.key===']'||e.key==='PageDown')select((current+1)%views.length);
+  else if(/^[1-9]$/.test(e.key))select(Number(e.key)-1);
+  else return;
+  e.preventDefault();update();
+});
+for(const [i,item] of views.entries()){
+  const btn=document.createElement('button');btn.className='item';
+  btn.innerHTML='<img alt="" src="'+item.thumbnail+'"><span><small>'+two(item.number)+'　/　'+item.zone+'</small>'+item.name+'</span>';
+  btn.addEventListener('click',()=>select(i));nav.appendChild(btn);
+}
+new ResizeObserver(()=>{
+  if(nav.scrollWidth>nav.clientWidth&&nav.children[current]){
+    const item=nav.children[current];
+    nav.scrollLeft=item.offsetLeft-nav.clientWidth/2+item.offsetWidth/2;
+  }
+  update();
+}).observe(stage);
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();loaded=false;$('veil').hidden=false;});
+canvas.addEventListener('webglcontextrestored',()=>{
+  engine=initWebGL();if(bitmap){engine.load(bitmap);loaded=true;$('veil').hidden=true;update();}
+});
+const index=views.findIndex(v=>v.id===location.hash.slice(1));
+select(index<0?Math.min(1,views.length-1):index,false);
+</script></body></html>
