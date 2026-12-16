@@ -2,7 +2,7 @@
 
 **Komsomolskaya · Комсомольская**　|　Blender 5.3.1　·　Cycles　·　原生 4K　·　60 秒一镜到底
 
-[下载离线图册 · HTML，96 MB](https://github.com/Narcissu-s1/komsomolskaya-blender/releases/download/v1.0.0/Komsomolskaya-Offline.html)　·　[下载 Blender 工程](https://github.com/Narcissu-s1/komsomolskaya-blender/releases/download/v1.0.0/Komsomolskaya-Blender-5.3.1.zip)　·　[全部下载](https://github.com/Narcissu-s1/komsomolskaya-blender/releases/tag/v1.0.0)
+**[在线游玩 · 共青团站 3D 全站漫游](https://komsomolskaya-metro.pages.dev/)**　·　[漫游源码与本机启动](realtime_walk_v2/)　·　[离线图册 · HTML，96 MB](https://github.com/Narcissu-s1/komsomolskaya-blender/releases/download/v1.0.0/Komsomolskaya-Offline.html)　·　[下载 Blender 工程](https://github.com/Narcissu-s1/komsomolskaya-blender/releases/download/v1.0.0/Komsomolskaya-Blender-5.3.1.zip)　·　[全部下载](https://github.com/Narcissu-s1/komsomolskaya-blender/releases/tag/v1.0.0)
 
 ![从北侧望向共青团站中厅，吊灯沿黄色拱顶依次延伸](docs/images/axis.jpg)
 
@@ -14,7 +14,9 @@
 
 ## 快速开始
 
-**在浏览器里逛一圈**　下载[《参观与复原记录》](https://github.com/Narcissu-s1/komsomolskaya-blender/releases/download/v1.0.0/Komsomolskaya-Offline.html)，用浏览器直接打开 HTML 文件，无需安装 Blender。点击缩略图切换 12 处全景，拖动画面环顾四周，或在「实景对照」里滑动分界线比较照片与模型。60 秒原生 4K 影片已在本机渲染完成。图册用 15 张试镜展示运镜路线，附有车站环境声，未嵌入完整视频。
+**[在线漫游](https://komsomolskaya-metro.pages.dev/)**　用电脑浏览器打开，跟随 52.5 秒的穿梭机镜头，从四柱换乘厅一路飞到列宁像前。也可以跳过片头，等场景就绪后点击「进入漫游」。用鼠标转动视角，WASD 移动，F 切换自由飞行，G 选择站位，T 开启自动导览。
+
+**离线看全景**　下载[《参观与复原记录》](https://github.com/Narcissu-s1/komsomolskaya-blender/releases/download/v1.0.0/Komsomolskaya-Offline.html)，用浏览器直接打开 HTML 文件，无需安装 Blender。点击缩略图切换 12 处全景，拖动画面环顾四周，或在「实景对照」里滑动分界线比较照片与模型。60 秒原生 4K 影片已在本机渲染完成。图册用 15 张试镜展示运镜路线，附有车站环境声，未嵌入完整视频。
 
 **直接打开工程**　如果从 GitHub Releases 下载了 `Komsomolskaya-Blender-5.3.1.zip`，解压后用 Blender 5.3.1 打开 `Komsomolskaya.blend`。在场景 01 按小键盘 0 切换相机视角，拖动时间轴预览。按 F12 渲染当前帧。第一次使用建议先将输出比例改为 25%。
 
@@ -57,6 +59,7 @@ blender -b --factory-startup --disable-autoexec delivery/Komsomolskaya.blend --p
 
 | 想改的内容 | 入口 |
 | --- | --- |
+| 网页漫游、飞行控制和片头 | [运行说明](realtime_walk_v2/) · [Three.js 源码](realtime_walk_v2/src/) · [静态网站](realtime_walk_v2/dist_web/) |
 | 空间比例、站台和结构 | [shell.py](scripts/shell.py) · [platforms.py](scripts/platforms.py) |
 | 拱顶、吊灯、石材和浮雕 | [masterpieces.py](scripts/masterpieces.py) · [luminaires.py](scripts/luminaires.py) · [surfaces.py](scripts/surfaces.py) · [stucco.py](scripts/stucco.py) |
 | 两端与换乘设施 | [termini.py](scripts/termini.py) · [transfer.py](scripts/transfer.py) · [upper.py](scripts/upper.py) |

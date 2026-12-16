@@ -19,6 +19,9 @@
 
 # 渲染输出、缓存和私有配置
 *.mp4
+!/realtime_walk_v2/dist_web/assets/station-flight-*.mp4
+!/realtime_walk_v2/src/station-flight.mp4
+/realtime_walk_v2/node_modules/
 *.mkv
 *.mov
 *.exr

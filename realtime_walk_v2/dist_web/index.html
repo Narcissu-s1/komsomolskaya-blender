@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>共青团站 · V2 全站漫游 / Комсомольская</title>
+  <script type="module" crossorigin src="./assets/index--W56RiqN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DKKxYstL.css">
+</head>
+<body>
+  <header class="hud-bar" inert>
+    <div class="brand">
+      <span class="line-badge" aria-hidden="true">5</span>
+      <div class="brand-text">
+        <span class="brand-title">共青团站 · V2 全站漫游</span>
+        <span class="brand-sub" id="zone-label">上梳板外 · 1 号线方向 · 四柱换乘厅</span>
+      </div>
+    </div>
+
+    <div class="hud-actions" role="toolbar" aria-label="漫游控制">
+      <span class="mode-pill" id="mode-pill">步行</span>
+      <button type="button" class="hud-btn" id="btn-teleport" command="show-modal" commandfor="teleport-dialog">传送站位</button>
+      <button type="button" class="hud-btn" id="btn-tour" aria-pressed="false">自动导览</button>
+      <button type="button" class="hud-btn" id="btn-fly" aria-pressed="false">飞行模式</button>
+      <button type="button" class="hud-btn" id="btn-audio" aria-pressed="false" title="柴可夫斯基《花之圆舞曲》 · M 键">音乐</button>
+      <button type="button" class="hud-btn" id="btn-help" command="show-modal" commandfor="help-dialog">操作说明</button>
+    </div>
+  </header>
+
+  <main class="viewport-wrap">
+    <canvas id="viewport" inert tabindex="0" aria-label="共青团站三维漫游画布"></canvas>
+
+    <div class="reticle" id="reticle" aria-hidden="true"></div>
+
+    <div class="status-pill" id="status-pill">
+      <span id="lock-hint">点击画面锁定视角 · WASD 移动 · 空格跳跃 · F 自由飞行</span>
+      <span class="coord-readout" id="coord-readout">X -32.1 · Y 33.1 · Z 43.7</span>
+    </div>
+
+    <div class="touch-controls" id="touch-controls" hidden aria-label="触屏移动控制">
+      <div class="joystick" id="joystick">
+        <div class="joystick-knob" id="joystick-knob"></div>
+      </div>
+      <div class="height-controls">
+        <button type="button" class="hud-btn" id="btn-up">跳跃</button>
+        <button type="button" class="hud-btn" id="btn-down" hidden>下降</button>
+      </div>
+    </div>
+
+    <div class="loader-overlay" id="loader" role="status" aria-live="polite">
+      <div class="loader-card">
+        <div class="loader-badge">5</div>
+        <p class="loader-title">正在载入共青团站</p>
+        <p class="loader-detail" id="loader-detail">读取模型与光照数据…</p>
+        <progress id="loader-progress" value="0" max="100"></progress>
+        <button id="intro-retry" class="hud-btn" type="button" hidden>重新加载</button>
+      </div>
+    </div>
+  </main>
+
+  <section id="station-intro" hidden aria-label="共青团站飞行导览">
+    <div class="intro-film">
+      <video id="intro-video" muted playsinline preload="auto" poster="./assets/station-flight-D_toYLSz.webp"
+        src="./assets/station-flight-rvHHyKfJ.mp4" aria-label="从四柱换乘厅下行，经纪念章厅和通廊左转上站台，在红星厅回转，沿柱廊和轨道飞至列宁像前"></video>
+      <div class="film-tools">
+        <button type="button" id="intro-pause" aria-label="暂停介绍"></button>
+        <button type="button" id="intro-audio" aria-pressed="false" title="片头曲《环行》 · M 键">开启音乐</button>
+        <span id="intro-shot"></span>
+        <div class="film-track"><i></i></div>
+        <span id="intro-clock"></span>
+      </div>
+    </div>
+    <div class="intro-page">
+      <div class="intro-heading">
+        <span class="line-badge">5</span>
+        <div>共青团站<small lang="ru">Комсомольская</small></div>
+      </div>
+      <svg class="intro-map" viewBox="0 0 300 280" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="174" cy="108" r="100"/>
+        <circle cx="174" cy="108" r="90" stroke-width="3" pathLength="1"/>
+        <path d="M8 274L300 -18M0 119H95L243 267M125 -10V216L187 278"/>
+        <g fill="currentColor">
+          <circle cx="110.36" cy="171.64" r="6"/><circle cx="125" cy="32.5" r="4"/>
+          <circle cx="84.7" cy="119" r="4"/><circle cx="184" cy="197.5" r="4"/>
+        </g>
+      </svg>
+      <div class="intro-copy" aria-live="polite">
+        <article>
+          <time datetime="1935-05-15">1935 · 05 · 15</time>
+          <h2>莫斯科地铁</h2>
+          <p>莫斯科地铁迎来首批乘客。最初的线路全长 11.2 公里，沿途设有 13 座车站，共青团站就在其中。</p>
+        </article>
+        <article hidden>
+          <time datetime="1952-01-30">1952 · 01 · 30</time>
+          <h2>两座共青团站</h2>
+          <p>环线的共青团站开门迎客。眼前的纪念章厅和花砖通廊，连接着环线站与 1 号线的同名站。</p>
+        </article>
+        <article hidden>
+          <time datetime="1954-03-14">1954 · 03 · 14</time>
+          <h2>环线贯通</h2>
+          <p>最后一段轨道通车，12 座车站连成一圈。从通廊尽头向左转，乘扶梯上去，就到了环线站台。</p>
+        </article>
+        <article hidden>
+          <span lang="ru">Северный зал</span>
+          <h2>红星厅</h2>
+          <p>沿中厅北端的石阶向上，抬头就能看见一颗红星。金色和深褐色的玻璃镶片从星尖向外铺开，一直延伸到四面拱门。</p>
+        </article>
+        <article hidden>
+          <span lang="ru">Центральный зал</span>
+          <h2>金色拱顶</h2>
+          <p>从红星厅回望，一盏盏吊灯标出了中厅的轴线。八幅镶嵌画沿金黄色拱顶依次排开，四周环绕着白色浮雕。</p>
+        </article>
+        <article hidden>
+          <span lang="ru">Платформа</span>
+          <h2>站台与柱廊</h2>
+          <p>穿过两根石柱之间的拱门，便来到站台边。这里的拱顶比中厅低，隔着轨道，能看到石墙上的俄文站名。</p>
+        </article>
+        <article hidden>
+          <span lang="ru">Южный торец</span>
+          <h2>南端拱墙</h2>
+          <p>柱廊尽头，列宁胸像立在深红色石座上。它的上方是金色拱墙，拱顶中央的苏联国徽与北端的红星遥相呼应。</p>
+        </article>
+      </div>
+      <div class="intro-footer">
+        <span id="intro-status" role="status"></span>
+        <button id="intro-skip" type="button">跳过介绍</button>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="teleport-dialog" closedby="any" aria-labelledby="teleport-title">
+    <div class="dialog-head">
+      <h1 id="teleport-title">站位传送</h1>
+      <button type="button" class="dialog-close" id="teleport-close" command="close" commandfor="teleport-dialog" autofocus aria-label="关闭传送面板">关闭</button>
+    </div>
+    <p class="dialog-lead">前三处是 V2 全站漫游区。其余区域保留 V1，仍可穿行全站。</p>
+    <div class="teleport-grid" id="teleport-grid"></div>
+  </dialog>
+
+  <dialog id="help-dialog" closedby="any" aria-labelledby="help-title">
+    <div class="dialog-head">
+      <h1 id="help-title">漫游操作与快捷键</h1>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" autofocus aria-label="关闭操作说明">继续游览</button>
+      </form>
+    </div>
+    <dl class="key-list">
+      <div><dt>WASD / 方向键</dt><dd>前后左右行走（飞行模式下按视角方向飞行）</dd></div>
+      <div><dt>鼠标移动 / 拖拽</dt><dd>点击画面锁定指针环顾；未锁定时亦可按住左键拖拽观察</dd></div>
+      <div><dt>Shift</dt><dd>快步走 / 加速飞行（快速通过 38 米长扶梯）</dd></div>
+      <div><dt>空格</dt><dd>步行时跳跃。要从轨道回到站台，靠近台边，面向站台按住前进再跳跃。</dd></div>
+      <div><dt>F 键</dt><dd>切换步行与自由飞行。飞行时可穿过建筑，落地前再次按 F 恢复步行。</dd></div>
+      <div><dt>空格 / C</dt><dd>飞行时上升或下降。触屏可按住右侧的升降按钮。</dd></div>
+      <div><dt>T 键</dt><dd>开启或暂停 60 秒一镜到底自动导览（随时按 WASD 接管）</dd></div>
+      <div><dt>G 键</dt><dd>打开站位传送菜单</dd></div>
+      <div><dt>M 键</dt><dd>开关循环音乐 · 柴可夫斯基《花之圆舞曲》<br>
+        <a href="https://imslp.org/wiki/Special:ImagefromIndex/941711" target="_blank" rel="noopener">Luis Kolodin 钢琴演奏</a>，节选并循环改编 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></dd></div>
+      <div><dt>Esc</dt><dd>释放鼠标指针或关闭当前弹窗</dd></div>
+    </dl>
+  </dialog>
+
+</body>
+</html>

@@ -12,3 +12,12 @@ LICENSE text eol=lf
 *.jpg binary
 *.blend binary
 *.wav binary
+realtime_walk_v2/dist_web/** -text linguist-generated=true whitespace=cr-at-eol
+realtime_walk_v2/dist_web/assets/*.js binary
+realtime_walk_v2/dist_web/credits/*.txt text eol=lf
+realtime_walk_v2/**/*.mp4 binary
+realtime_walk_v2/**/*.mp3 binary
+realtime_walk_v2/**/*.webp binary
+realtime_walk_v2/*.cmd text eol=crlf
+realtime_walk_v2/src/*.js text eol=lf
+realtime_walk_v2/src/*.css text eol=lf

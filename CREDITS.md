@@ -35,4 +35,6 @@
 
 前厅的四组文字网格用 Blender 自带的 [Inter](https://rsms.me/inter/) 生成。导向牌和站台线网条采用本地 Segoe UI 和 Arial 输出的整幅位图，未附带字体文件。另见 [Inter 的字体许可](https://github.com/rsms/inter/blob/master/LICENSE.txt) 和 [Microsoft 字体使用说明](https://learn.microsoft.com/en-us/typography/fonts/font-faq)。
 
-环境声由 `scripts/acoustics.py` 合成。公开包不含钢琴配乐、录像、整套参考照片或市政地图。工程图、实景照片和步行视频用于核对尺度与机位，各自权利归原作者。
+环境声由 `scripts/acoustics.py` 合成。工程图、实景照片和步行视频用于核对尺度与机位，各自权利归原作者。
+
+网页漫游的穿梭机片头采用项目原创配乐《环行》。漫游时播放柴可夫斯基《花之圆舞曲》的钢琴选段，由 Luis Kolodin 于 2024 年演奏，取自 [IMSLP #941711](https://imslp.org/wiki/Special:ImagefromIndex/941711)。录音经过节选、音量调整和交叉淡化，原录音与改编音频均采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。[网页素材署名和运行库许可](realtime_walk_v2/dist_web/credits/)随站点保留。
